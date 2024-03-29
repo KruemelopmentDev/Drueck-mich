@@ -19,6 +19,7 @@ import android.text.Editable
 import android.text.Html
 import android.text.TextWatcher
 import android.text.method.LinkMovementMethod
+import android.util.DisplayMetrics
 import android.view.KeyEvent
 import android.view.View
 import android.widget.AdapterView.OnItemClickListener
@@ -50,6 +51,7 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Collections
 import java.util.Locale
+
 
 open class MainActivity : Activity() {
     private var names:Array<String?> = arrayOfNulls(32)
@@ -275,7 +277,7 @@ open class MainActivity : Activity() {
                                 writer.close()
                                 val uri = FileProvider.getUriForFile(
                                     this@MainActivity,
-                                    BuildConfig.APPLICATION_ID + ".provider",
+                                    "de.kruemelopment.org.drckmichspiel.provider",
                                     sharefile!!
                                 )
                                 val intentShareFile = Intent(Intent.ACTION_SEND)
@@ -334,7 +336,11 @@ open class MainActivity : Activity() {
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 startActivity(intent)
             }
-            val relativeLayout = dialog3.findViewById<RelativeLayout>(R.id.buttons2)
+            val relativeLayout = dialog3.findViewById<ConstraintLayout>(R.id.buttons2)
+            val dmd = DisplayMetrics()
+            windowManager.defaultDisplay.getMetrics(dmd)
+            val width = dmd.widthPixels
+            relativeLayout.layoutParams.width=width
             relativeLayout.setOnClickListener { dialog3.dismiss() }
             dialog3.show()
         }
@@ -799,7 +805,7 @@ open class MainActivity : Activity() {
         }
         val uri = FileProvider.getUriForFile(
             this@MainActivity,
-            BuildConfig.APPLICATION_ID + ".provider",
+             "de.kruemelopment.org.drckmichspiel.provider",
             imagepath!!
         )
         val sharingintent = Intent(Intent.ACTION_SEND)
