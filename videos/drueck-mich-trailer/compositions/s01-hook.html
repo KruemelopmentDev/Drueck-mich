@@ -1,0 +1,259 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Outfit", "Inter", sans-serif;
+    }
+
+    #s1-bg {
+      position: absolute;
+      inset: 0;
+      background-color: #faf9f6;
+      background-image:
+        linear-gradient(to right, #d6e2f0 1.5px, transparent 1.5px),
+        linear-gradient(to bottom, #d6e2f0 1.5px, transparent 1.5px);
+      background-size: 48px 48px;
+    }
+
+    #s1-margin {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 132px;
+      width: 3px;
+      background: rgba(234, 121, 162, 0.72);
+    }
+
+    .s1-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 96px 180px;
+      gap: 56px;
+    }
+
+    .s1-kicker {
+      font-family: "Inter", sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #4a5d93;
+    }
+
+    .s1-headline {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0 22px;
+      max-width: 1320px;
+      font-family: "Outfit", sans-serif;
+      font-size: 92px;
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: #1a202c;
+      text-align: center;
+    }
+
+    .s1-word {
+      display: inline-block;
+    }
+
+    .s1-word.accent {
+      color: #db2777;
+    }
+
+    .s1-symbols-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 54px;
+      margin-top: 8px;
+    }
+
+    .s1-sym-card {
+      width: 176px;
+      height: 176px;
+      border-radius: 34px;
+      background: #ffffff;
+      border: 2.5px solid #cbd5e1;
+      box-shadow: 0 14px 32px rgba(26, 32, 44, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .s1-sym-card svg {
+      width: 96px;
+      height: 96px;
+      overflow: visible;
+    }
+
+    .s1-draw {
+      fill: none;
+      stroke-width: 8.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 100 120;
+      stroke-dashoffset: 110;
+    }
+
+    .s1-eye {
+      opacity: 0;
+    }
+
+    /* Morphing blue hero button that carries into S2 smartphone */
+    #s1-morph-orb {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 240px;
+      height: 240px;
+      margin-left: -120px;
+      margin-top: -120px;
+      border-radius: 999px;
+      background: #4a5d93;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 24px 60px rgba(74, 93, 147, 0.35);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #s1-morph-orb span {
+      font-family: "Outfit", sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s01-hook" data-width="1920" data-height="1080">
+    <div id="s1-bg" class="clip" data-start="0" data-duration="3.28" data-layout-ignore>
+      <div id="s1-margin"></div>
+    </div>
+
+    <div id="s1-stage-clip" class="clip" data-start="0" data-duration="3.28">
+      <div id="s1-stage" class="s1-stage">
+        <div id="s1-kicker" class="s1-kicker">Stift &amp; Karopapier</div>
+
+        <h1 class="s1-headline" id="s1-headline">
+          <span class="s1-word" id="s1-w1">Kennst</span>
+          <span class="s1-word" id="s1-w2">du</span>
+          <span class="s1-word" id="s1-w3">noch</span>
+          <span class="s1-word" id="s1-w4">aus</span>
+          <span class="s1-word" id="s1-w5">der</span>
+          <span class="s1-word accent" id="s1-w6">Schule?</span>
+        </h1>
+
+        <div class="s1-symbols-row">
+          <!-- Circle -->
+          <div class="s1-sym-card" id="s1-card-1">
+            <svg viewBox="0 0 100 100">
+              <circle class="s1-draw" id="s1-path-1" pathLength="100" cx="50" cy="50" r="36" stroke="#4A5D93" />
+            </svg>
+          </div>
+          <!-- Rectangle -->
+          <div class="s1-sym-card" id="s1-card-2">
+            <svg viewBox="0 0 100 100">
+              <rect class="s1-draw" id="s1-path-2" pathLength="100" x="12" y="25" width="76" height="50" rx="10" stroke="#DB2777" />
+            </svg>
+          </div>
+          <!-- Square -->
+          <div class="s1-sym-card" id="s1-card-3">
+            <svg viewBox="0 0 100 100">
+              <rect class="s1-draw" id="s1-path-3" pathLength="100" x="18" y="18" width="64" height="64" rx="10" stroke="#0D9488" />
+            </svg>
+          </div>
+          <!-- Smiley -->
+          <div class="s1-sym-card" id="s1-card-4">
+            <svg viewBox="0 0 100 100">
+              <circle class="s1-draw" id="s1-path-4a" pathLength="100" cx="50" cy="50" r="36" stroke="#D97706" />
+              <circle class="s1-eye" id="s1-eye-1" cx="37" cy="42" r="5" fill="#D97706" />
+              <circle class="s1-eye" id="s1-eye-2" cx="63" cy="42" r="5" fill="#D97706" />
+              <path class="s1-draw" id="s1-path-4b" pathLength="100" d="M 32 56 A 21 21 0 0 0 68 56" stroke="#D97706" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s1-orb-clip" class="clip" data-start="2.45" data-duration="0.83" data-layout-ignore>
+      <div id="s1-morph-orb">
+        <svg width="54" height="54" viewBox="0 0 24 24" fill="none">
+          <path d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z" fill="#ffffff"/>
+        </svg>
+        <span>Drück mich</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Frame 0 is immediately alive: kicker & first symbol card visible at t=0
+    tl.fromTo("#s1-kicker", { opacity: 0.25, y: 10 }, { opacity: 1, y: 0, duration: 0.28, ease: "power4.out" }, 0);
+
+    // Word-by-word blur-in (dead still once landed!)
+    const words = ["#s1-w1", "#s1-w2", "#s1-w3", "#s1-w4", "#s1-w5", "#s1-w6"];
+    words.forEach((w, i) => {
+      tl.fromTo(
+        w,
+        { opacity: i === 0 ? 0.45 : 0, filter: i === 0 ? "blur(3px)" : "blur(6px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" },
+        i * 0.08
+      );
+    });
+
+    // 4 symbol cards pop & draw in rhythm on the beat
+    const cards = ["#s1-card-1", "#s1-card-2", "#s1-card-3", "#s1-card-4"];
+    const cardStarts = [0.22, 0.55, 0.88, 1.18];
+    cards.forEach((c, i) => {
+      tl.fromTo(
+        c,
+        { opacity: i === 0 ? 0.6 : 0, scale: 0.78 },
+        { opacity: 1, scale: 1, duration: 0.34, ease: "back.out(1.4)" },
+        cardStarts[i]
+      );
+    });
+
+    tl.fromTo("#s1-path-1", { strokeDashoffset: 110 }, { strokeDashoffset: 0, autoRound: false, duration: 0.42, ease: "power2.out" }, 0.28);
+    tl.fromTo("#s1-path-2", { strokeDashoffset: 110 }, { strokeDashoffset: 0, autoRound: false, duration: 0.42, ease: "power2.out" }, 0.60);
+    tl.fromTo("#s1-path-3", { strokeDashoffset: 110 }, { strokeDashoffset: 0, autoRound: false, duration: 0.42, ease: "power2.out" }, 0.92);
+    tl.fromTo("#s1-path-4a", { strokeDashoffset: 110 }, { strokeDashoffset: 0, autoRound: false, duration: 0.42, ease: "power2.out" }, 1.22);
+    tl.fromTo(["#s1-eye-1", "#s1-eye-2"], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(1.4)" }, 1.48);
+    tl.fromTo("#s1-path-4b", { strokeDashoffset: 110 }, { strokeDashoffset: 0, autoRound: false, duration: 0.28, ease: "power2.out" }, 1.54);
+
+    // Match-cut handoff: stage clears cleanly as the blue Drück-mich button rises and glides right toward S2 phone
+    tl.fromTo(
+      "#s1-stage",
+      { opacity: 1, scale: 1, filter: "blur(0px)" },
+      { opacity: 0, scale: 0.94, filter: "blur(8px)", duration: 0.32, ease: "power3.in" },
+      2.52
+    );
+
+    tl.fromTo(
+      "#s1-morph-orb",
+      { opacity: 0, scale: 0.55, x: 0, y: 80 },
+      { opacity: 1, scale: 1.05, x: 0, y: 0, duration: 0.36, ease: "back.out(1.4)" },
+      2.52
+    );
+    tl.to(
+      "#s1-morph-orb",
+      { x: -245, y: 120, scale: 0.92, opacity: 0.95, duration: 0.34, ease: "power3.in" },
+      2.90
+    );
+
+    window.__timelines["s01-hook"] = tl;
+  </script>
+</template>

@@ -1,0 +1,29 @@
+# Gradle & Kotlin build caches/outputs
+.gradle/
+.kotlin/
+/build/
+app/build/
+app/release/
+
+# IDE
+.idea/
+*.iml
+/local_history.patch
+
+# Local config & signing secrets (NEVER commit)
+/local.properties
+*.jks
+*.pepk
+/keytool
+google-services.json
+/app/src/main/res/values/game-ids.xml
+
+# HyperFrames trailer render/cache artifacts
+videos/*/renders/
+videos/*/.hyperframes/
+videos/*/.media/
+videos/*/.thumbnails/
+videos/*/.transcode-cache/
+videos/*/.waveform-cache/
+videos/*/raw_captures/
+videos/*/node_modules/

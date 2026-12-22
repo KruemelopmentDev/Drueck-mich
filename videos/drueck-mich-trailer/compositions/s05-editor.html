@@ -1,0 +1,187 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Outfit", "Inter", sans-serif;
+    }
+
+    /* Fresh cool notebook sheet for the Editor world! */
+    #s5-bg {
+      position: absolute;
+      inset: 0;
+      background-color: #eff4fa;
+      background-image:
+        linear-gradient(to right, #cbd8ec 1.5px, transparent 1.5px),
+        linear-gradient(to bottom, #cbd8ec 1.5px, transparent 1.5px);
+      background-size: 48px 48px;
+    }
+
+    #s5-margin {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 132px;
+      width: 3px;
+      background: rgba(74, 93, 147, 0.4);
+    }
+
+    /* Layout flip on the bar: Landscape phone sits HIGH (top: 84px), headline anchors BELOW! */
+    #s5-phone-rig {
+      position: absolute;
+      left: 263px;
+      top: 84px;
+      width: 1393px;
+      height: 658px;
+      border-radius: 48px;
+      background: #1b2333;
+      padding: 14px;
+      box-shadow:
+        0 34px 76px rgba(26, 32, 44, 0.2),
+        0 8px 20px rgba(26, 32, 44, 0.1);
+    }
+
+    .s5-phone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 36px;
+      overflow: hidden;
+      background: #faf9f6;
+    }
+
+    #s5-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Bottom copy dock aligned with phone width */
+    .s5-bottom {
+      position: absolute;
+      left: 263px;
+      width: 1393px;
+      top: 792px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 36px;
+    }
+
+    .s5-copy-left {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .s5-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 58px;
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: #1a202c;
+      white-space: nowrap;
+    }
+
+    .s5-title .accent {
+      color: #4a5d93;
+    }
+
+    .s5-sub {
+      font-family: "Inter", sans-serif;
+      font-size: 30px;
+      font-weight: 500;
+      color: #4a5568;
+    }
+
+    .s5-step-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .s5-step-chip {
+      padding: 14px 22px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      font-family: "Inter", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #4a5568;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(26, 32, 44, 0.06);
+    }
+
+    .s5-step-chip.active {
+      border-color: #4a5d93;
+      background: #dfe4f9;
+      color: #1e2a54;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s05-editor" data-width="1920" data-height="1080">
+    <div id="s5-bg" class="clip" data-start="0" data-duration="6.00" data-layout-ignore>
+      <div id="s5-margin"></div>
+    </div>
+
+    <div id="s5-phone-rig">
+      <div class="s5-phone-screen">
+        <video
+          id="s5-video"
+          class="clip"
+          data-start="0"
+          data-duration="6.00"
+          data-media-start="9.45"
+          muted
+          playsinline
+          src="assets/clip_editor.mp4"
+        ></video>
+      </div>
+    </div>
+
+    <div id="s5-bottom-clip" class="clip" data-start="0" data-duration="6.00">
+      <div id="s5-bottom" class="s5-bottom">
+        <div class="s5-copy-left">
+          <h1 id="s5-title" class="s5-title">Mach dein <span class="accent">eigenes</span> Drück mich.</h1>
+          <div id="s5-sub" class="s5-sub">Eigene Tätigkeiten &amp; Namen im Editor.</div>
+        </div>
+        <div class="s5-step-row">
+          <div id="s5-chip-1" class="s5-step-chip active">1 · Tätigkeiten</div>
+          <div id="s5-chip-2" class="s5-step-chip">2 · Namen</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Phone arrives smoothly from S4 upward lift and locks cleanly at top: 84px
+    tl.fromTo(
+      "#s5-phone-rig",
+      { y: 72, opacity: 0.3, scale: 0.97 },
+      { y: 0, opacity: 1, scale: 1, duration: 0.42, ease: "power4.out" },
+      0
+    );
+
+    // Bottom copy lands cleanly and holds dead still!
+    tl.fromTo("#s5-title", { y: 40, opacity: 0, filter: "blur(6px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.36, ease: "power4.out" }, 0.12);
+    tl.fromTo("#s5-sub", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 0.28);
+    tl.fromTo(["#s5-chip-1", "#s5-chip-2"], { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, stagger: 0.08, duration: 0.28, ease: "back.out(1.4)" }, 0.38);
+
+    // At t_local ~1.25 s, clip_editor.mp4 advances from Step 1 to Step 2 ("Namen für Kreis") -> highlight chip 2!
+    tl.to("#s5-chip-1", { backgroundColor: "#FFFFFF", borderColor: "#CBD5E1", color: "#4A5568", duration: 0.22 }, 1.25);
+    tl.to("#s5-chip-2", { backgroundColor: "#FBD7F3", borderColor: "#DB2777", color: "#831843", scale: 1.05, duration: 0.26, ease: "back.out(1.4)" }, 1.25);
+
+    // Clean exit toward centered End Card
+    tl.to("#s5-bottom", { opacity: 0, y: 36, filter: "blur(8px)", duration: 0.24, ease: "power3.in" }, 5.70);
+    tl.to("#s5-phone-rig", { opacity: 0, scale: 0.9, duration: 0.26, ease: "power3.in" }, 5.70);
+
+    window.__timelines["s05-editor"] = tl;
+  </script>
+</template>

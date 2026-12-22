@@ -1,0 +1,259 @@
+<!doctype html>
+<html
+  lang="de"
+  data-composition-variables='[
+    {"id":"appName","type":"string","label":"App-Name","default":"Drück mich"},
+    {"id":"endTagline","type":"string","label":"End-Card-Slogan","default":"Der Klassiker — jetzt auf deinem Handy."},
+    {"id":"ctaLabel","type":"string","label":"Store-CTA","default":"Google Play"},
+    {"id":"accentPrimary","type":"color","label":"Primärfarbe","default":"#4A5D93"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #faf9f6;
+        --ink: #1a202c;
+        --accent: var(--accentPrimary, #4a5d93);
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="30"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- Lane 0: 6 modular scenes back-to-back on the 110 BPM beat grid -->
+      <div
+        id="s01-hook"
+        class="clip"
+        data-composition-id="s01-hook"
+        data-composition-src="compositions/s01-hook.html"
+        data-start="0"
+        data-duration="3.28"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1"
+      ></div>
+
+      <div
+        id="s02-reveal"
+        class="clip"
+        data-composition-id="s02-reveal"
+        data-composition-src="compositions/s02-reveal.html"
+        data-start="3.28"
+        data-duration="3.28"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 2"
+      ></div>
+
+      <div
+        id="s03-gameplay"
+        class="clip"
+        data-composition-id="s03-gameplay"
+        data-composition-src="compositions/s03-gameplay.html"
+        data-start="6.56"
+        data-duration="8.18"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 3"
+      ></div>
+
+      <div
+        id="s04-payoff"
+        class="clip"
+        data-composition-id="s04-payoff"
+        data-composition-src="compositions/s04-payoff.html"
+        data-start="14.74"
+        data-duration="4.91"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 4"
+      ></div>
+
+      <div
+        id="s05-editor"
+        class="clip"
+        data-composition-id="s05-editor"
+        data-composition-src="compositions/s05-editor.html"
+        data-start="19.65"
+        data-duration="6.00"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 5"
+      ></div>
+
+      <div
+        id="s06-endcard"
+        class="clip"
+        data-composition-id="s06-endcard"
+        data-composition-src="compositions/s06-endcard.html"
+        data-start="25.65"
+        data-duration="4.35"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 6"
+      ></div>
+
+      <!-- Lane 1: Free HeyGen Catalog Upbeat Indie-Pop BGM (110 BPM, 30s) -->
+      <audio
+        id="bgm-track"
+        class="clip"
+        src="assets/audio/bgm.wav"
+        data-start="0"
+        data-duration="30"
+        data-media-start="0"
+        data-track-index="1"
+        data-volume="0.68"
+        data-fade-in="0.25"
+        data-fade-out="1.8"
+      ></audio>
+
+      <!-- Lane 2: Non-overlapping free SFX timed +1 frame after key visible actions -->
+      <audio
+        id="sfx-pop-hook"
+        class="clip"
+        src="assets/audio/sfx-pop.mp3"
+        data-start="0.58"
+        data-duration="0.45"
+        data-media-start="0"
+        data-track-index="2"
+        data-volume="0.55"
+      ></audio>
+
+      <audio
+        id="sfx-pop-morph"
+        class="clip"
+        src="assets/audio/sfx-pop.mp3"
+        data-start="2.55"
+        data-duration="0.45"
+        data-media-start="0"
+        data-track-index="2"
+        data-volume="0.6"
+      ></audio>
+
+      <audio
+        id="sfx-click-hero"
+        class="clip"
+        src="assets/audio/sfx-click.mp3"
+        data-start="6.24"
+        data-duration="0.18"
+        data-media-start="0.06"
+        data-track-index="2"
+        data-volume="0.72"
+      ></audio>
+
+      <audio
+        id="sfx-click-step1"
+        class="clip"
+        src="assets/audio/sfx-click.mp3"
+        data-start="8.54"
+        data-duration="0.18"
+        data-media-start="0.06"
+        data-track-index="2"
+        data-volume="0.68"
+      ></audio>
+
+      <audio
+        id="sfx-click-step2"
+        class="clip"
+        src="assets/audio/sfx-click.mp3"
+        data-start="11.17"
+        data-duration="0.18"
+        data-media-start="0.06"
+        data-track-index="2"
+        data-volume="0.68"
+      ></audio>
+
+      <audio
+        id="sfx-pop-num"
+        class="clip"
+        src="assets/audio/sfx-pop.mp3"
+        data-start="12.91"
+        data-duration="0.45"
+        data-media-start="0"
+        data-track-index="2"
+        data-volume="0.6"
+      ></audio>
+
+      <!-- Melodic positive reveal chime timed to peak right on ResultRevealDialog beat (14.74s) -->
+      <audio
+        id="sfx-reveal-payoff"
+        class="clip"
+        src="assets/audio/sfx-reveal.mp3"
+        data-start="14.77"
+        data-duration="1.9"
+        data-media-start="0.39"
+        data-track-index="2"
+        data-volume="0.78"
+      ></audio>
+
+      <!-- Clean whoosh on horizontal layout flip into Editor (19.65s) -->
+      <audio
+        id="sfx-whoosh-editor"
+        class="clip"
+        src="assets/audio/sfx-whoosh.mp3"
+        data-start="19.52"
+        data-duration="0.95"
+        data-media-start="0.02"
+        data-track-index="2"
+        data-volume="0.62"
+      ></audio>
+
+      <!-- Playful pop as official App Icon lands on End Card (25.76s) -->
+      <audio
+        id="sfx-pop-endcard"
+        class="clip"
+        src="assets/audio/sfx-pop.mp3"
+        data-start="25.76"
+        data-duration="0.45"
+        data-media-start="0"
+        data-track-index="2"
+        data-volume="0.62"
+      ></audio>
+    </div>
+
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

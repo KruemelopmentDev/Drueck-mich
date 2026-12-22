@@ -1,0 +1,288 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Outfit", "Inter", sans-serif;
+    }
+
+    #s3-bg {
+      position: absolute;
+      inset: 0;
+      background-color: #faf9f6;
+      background-image:
+        linear-gradient(to right, #d6e2f0 1.5px, transparent 1.5px),
+        linear-gradient(to bottom, #d6e2f0 1.5px, transparent 1.5px);
+      background-size: 48px 48px;
+    }
+
+    #s3-margin {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 132px;
+      width: 3px;
+      background: rgba(234, 121, 162, 0.72);
+    }
+
+    /* Top stage bar aligned precisely with Landscape phone width (263px..1656px) */
+    .s3-top-bar {
+      position: absolute;
+      left: 263px;
+      width: 1393px;
+      top: 76px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .s3-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .s3-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .s3-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 22px;
+      border-radius: 14px;
+      font-family: "Inter", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      background: #e9eef7;
+      color: #64748b;
+    }
+
+    .s3-pill.active-1 {
+      background: #db2777;
+      color: #ffffff;
+    }
+
+    .s3-chip-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      opacity: 0;
+    }
+
+    .s3-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      font-family: "Inter", sans-serif;
+      font-size: 31px;
+      font-weight: 700;
+      color: #1a202c;
+    }
+
+    .s3-panel-stack {
+      position: relative;
+      height: 112px;
+    }
+
+    .s3-step-panel {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 32px;
+      opacity: 0;
+    }
+
+    .s3-step-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 72px;
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: #1a202c;
+    }
+
+    .s3-step-sub {
+      font-family: "Inter", sans-serif;
+      font-size: 30px;
+      font-weight: 500;
+      color: #4a5568;
+      text-align: right;
+    }
+
+    .s3-accent-pink {
+      color: #db2777;
+    }
+
+    .s3-accent-mint {
+      color: #0d9488;
+    }
+
+    .s3-accent-amber {
+      color: #d97706;
+    }
+
+    /* Exact same Landscape phone coordinates as S2 (0px jump!) */
+    #s3-phone-rig {
+      position: absolute;
+      left: 263px;
+      top: 312px;
+      width: 1393px;
+      height: 658px;
+      border-radius: 48px;
+      background: #1b2333;
+      padding: 14px;
+      box-shadow:
+        0 34px 76px rgba(26, 32, 44, 0.2),
+        0 8px 20px rgba(26, 32, 44, 0.1);
+    }
+
+    .s3-phone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 36px;
+      overflow: hidden;
+      background: #faf9f6;
+    }
+
+    #s3-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s03-gameplay" data-width="1920" data-height="1080">
+    <div id="s3-bg" class="clip" data-start="0" data-duration="8.18" data-layout-ignore>
+      <div id="s3-margin"></div>
+    </div>
+
+    <div id="s3-top-clip" class="clip" data-start="0" data-duration="8.18">
+      <div class="s3-top-bar">
+        <div class="s3-meta-row">
+          <div id="s3-progress" class="s3-progress-row">
+            <div id="s3-p1" class="s3-pill active-1">1 · Wahl</div>
+            <div id="s3-p2" class="s3-pill">2 · Aktion</div>
+            <div id="s3-p3" class="s3-pill">3 · Symbol</div>
+          </div>
+
+          <div id="s3-chips" class="s3-chip-row">
+            <div id="s3-chip-num" class="s3-chip">Zahl 3</div>
+            <div id="s3-chip-sym" class="s3-chip">
+              <svg width="28" height="28" viewBox="0 0 100 100" fill="none">
+                <circle cx="50" cy="50" r="38" stroke="#D97706" stroke-width="9" />
+                <circle cx="37" cy="42" r="5" fill="#D97706" />
+                <circle cx="63" cy="42" r="5" fill="#D97706" />
+                <path d="M 32 56 A 21 21 0 0 0 68 56" stroke="#D97706" stroke-width="9" stroke-linecap="round" />
+              </svg>
+              <span>Smiley</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="s3-panel-stack" data-layout-allow-overlap>
+          <!-- Step 1: Gender (0.00 - 2.20 s) -->
+          <div id="s3-panel-1" class="s3-step-panel">
+            <h1 class="s3-step-title">Junge oder <span class="s3-accent-pink">Mädchen?</span></h1>
+            <div class="s3-step-sub">Wer landet im Lostopf?</div>
+          </div>
+
+          <!-- Step 2: Action (2.20 - 4.75 s) -->
+          <div id="s3-panel-2" class="s3-step-panel">
+            <h1 class="s3-step-title"><span class="s3-accent-mint">Tätigkeit</span> antippen.</h1>
+            <div class="s3-step-sub">4 lustige Aktionen zur Wahl.</div>
+          </div>
+
+          <!-- Step 3: Number & Symbol (4.75 - 8.18 s) -->
+          <div id="s3-panel-3" class="s3-step-panel">
+            <h1 class="s3-step-title">Zahl &amp; <span class="s3-accent-amber">Symbol</span> wählen.</h1>
+            <div class="s3-step-sub">Kombination entscheidet.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Continuous 0px-locked Landscape phone (0.94x lands ResultRevealDialog exactly on Beat 27!) -->
+    <div id="s3-phone-rig">
+      <div class="s3-phone-screen">
+        <video
+          id="s3-video"
+          class="clip"
+          data-start="0"
+          data-duration="8.18"
+          data-media-start="4.00"
+          data-playback-rate="0.91"
+          muted
+          playsinline
+          src="assets/clip_gameplay.mp4"
+        ></video>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Panel 1 enters cleanly (0.00 - 2.20 s)
+    tl.fromTo(
+      "#s3-panel-1",
+      { autoAlpha: 0, filter: "blur(8px)" },
+      { autoAlpha: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" },
+      0.04
+    );
+
+    // Tap "Mädchen" at ~1.98 s -> Blur-swap to Step 2
+    tl.to("#s3-panel-1", { autoAlpha: 0, filter: "blur(8px)", duration: 0.16, ease: "power3.in" }, 1.94);
+    tl.to("#s3-p1", { backgroundColor: "#E9EEF7", color: "#64748B", duration: 0.2 }, 2.04);
+    tl.to("#s3-p2", { backgroundColor: "#0D9488", color: "#FFFFFF", duration: 0.2 }, 2.04);
+    tl.fromTo(
+      "#s3-panel-2",
+      { autoAlpha: 0, filter: "blur(8px)" },
+      { autoAlpha: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" },
+      2.10
+    );
+
+    // Tap "Pizza ausgeben" at ~4.61 s -> Blur-swap to Step 3
+    tl.to("#s3-panel-2", { autoAlpha: 0, filter: "blur(8px)", duration: 0.16, ease: "power3.in" }, 4.54);
+    tl.to("#s3-p2", { backgroundColor: "#E9EEF7", color: "#64748B", duration: 0.2 }, 4.64);
+    tl.to("#s3-p3", { backgroundColor: "#D97706", color: "#FFFFFF", duration: 0.2 }, 4.64);
+    tl.fromTo(
+      "#s3-panel-3",
+      { autoAlpha: 0, filter: "blur(8px)" },
+      { autoAlpha: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" },
+      4.70
+    );
+    tl.fromTo("#s3-chips", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.26, ease: "power3.out" }, 4.80);
+
+    // Highlight chips in exact sync with Number 3 (~6.37 s) and Smiley (~7.63 s)
+    tl.fromTo(
+      "#s3-chip-num",
+      { scale: 0.92, opacity: 0.55 },
+      { scale: 1, opacity: 1, backgroundColor: "#DFE4F9", borderColor: "#4A5D93", duration: 0.22, ease: "back.out(1.4)" },
+      6.35
+    );
+    tl.fromTo(
+      "#s3-chip-sym",
+      { scale: 0.92, opacity: 0.55 },
+      { scale: 1, opacity: 1, backgroundColor: "#FEF3C7", borderColor: "#D97706", duration: 0.22, ease: "back.out(1.4)" },
+      7.60
+    );
+
+    // Clear top bar right before S4 Payoff lands at 8.18 s
+    tl.to(["#s3-panel-3", "#s3-progress", "#s3-chips"], { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power3.in" }, 7.98);
+
+    window.__timelines["s03-gameplay"] = tl;
+  </script>
+</template>

@@ -1,38 +1,92 @@
 package de.kruemelopment.org.drckmichspiel
 
-import android.app.PendingIntent
-import android.appwidget.AppWidgetManager
-import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.content.Intent
-import android.widget.RemoteViews
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.glance.GlanceId
+import androidx.glance.GlanceModifier
+import androidx.glance.GlanceTheme
+import androidx.glance.action.clickable
+import androidx.glance.appwidget.GlanceAppWidget
+import androidx.glance.appwidget.GlanceAppWidgetReceiver
+import androidx.glance.appwidget.action.actionStartActivity
+import androidx.glance.appwidget.cornerRadius
+import androidx.glance.appwidget.provideContent
+import androidx.glance.background
+import androidx.glance.layout.Alignment
+import androidx.glance.layout.Column
+import androidx.glance.layout.Spacer
+import androidx.glance.layout.fillMaxSize
+import androidx.glance.layout.height
+import androidx.glance.layout.padding
+import androidx.glance.text.FontWeight
+import androidx.glance.text.Text
+import androidx.glance.text.TextAlign
+import androidx.glance.text.TextStyle
 
-class ButtonWidget : AppWidgetProvider() {
-    override fun onUpdate(
-        context: Context,
-        appWidgetManager: AppWidgetManager,
-        appWidgetIds: IntArray
-    ) {
-        for (appWidgetId in appWidgetIds) {
-            updateAppWidget(context, appWidgetManager, appWidgetId)
+class ButtonWidget : GlanceAppWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = ButtonGlanceWidget()
+}
+
+class ButtonGlanceWidget : GlanceAppWidget() {
+    override suspend fun provideGlance(context: Context, id: GlanceId) {
+        val app = context.applicationContext as? DrueckMichApp
+        val activeTitle = app?.let {
+            it.drueckMichRepository.initialize()
+            it.drueckMichRepository.getDefaultDrueckMich()?.title
+        }
+
+        provideContent {
+            GlanceTheme {
+                ButtonWidgetContent(context = context, activeTitle = activeTitle)
+            }
         }
     }
+}
 
-    companion object {
-        fun updateAppWidget(
-            context: Context, appWidgetManager: AppWidgetManager,
-            appWidgetId: Int
-        ) {
-            val views = RemoteViews(context.packageName, R.layout.widget_button)
-            val clickIntent = Intent(context, MainActivity::class.java)
-            clickIntent.putExtra("Drück mich", "default")
-            val clickPI: PendingIntent =
-                PendingIntent.getActivity(
-                    context, 0,
-                    clickIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-                )
-            views.setOnClickPendingIntent(R.id.button29, clickPI)
-            appWidgetManager.updateAppWidget(appWidgetId, views)
+@Composable
+private fun ButtonWidgetContent(
+    context: Context,
+    activeTitle: String?
+) {
+    val launchIntent = Intent(context, MainActivity::class.java).apply {
+        putExtra(MainActivity.EXTRA_DRUECK_MICH, MainActivity.EXTRA_DEFAULT_VALUE)
+        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+    }
+
+    Column(
+        modifier = GlanceModifier
+            .fillMaxSize()
+            .cornerRadius(22.dp)
+            .background(GlanceTheme.colors.primaryContainer)
+            .clickable(actionStartActivity(launchIntent))
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(
+            text = context.getString(R.string.app_name),
+            style = TextStyle(
+                color = GlanceTheme.colors.onPrimaryContainer,
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center
+            ),
+            maxLines = 1
+        )
+        if (!activeTitle.isNullOrBlank()) {
+            Spacer(modifier = GlanceModifier.height(2.dp))
+            Text(
+                text = activeTitle,
+                style = TextStyle(
+                    color = GlanceTheme.colors.onPrimaryContainer,
+                    fontSize = 12.sp,
+                    textAlign = TextAlign.Center
+                ),
+                maxLines = 1
+            )
         }
     }
 }

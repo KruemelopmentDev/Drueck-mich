@@ -1,39 +1,17 @@
 package de.kruemelopment.org.drckmichspiel
 
+import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
-import java.io.File
+import androidx.activity.ComponentActivity
 
-class Shortcut1 : MainActivity() {
+class Shortcut1 : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        showdialog = false
-        intent.putExtra("Shortcut", true)
         super.onCreate(savedInstanceState)
-        start()
-        checkforAGB()
-        spielen()
-    }
-
-    private fun spielen() {
-        val sp = getSharedPreferences("dms", 0)
-        val tt = sp.getString("default", "")
-        if (!tt.isNullOrEmpty()) {
-            val myFile = File(getExternalFilesDir(null), "$tt.drmch")
-            if (!myFile.exists()) {
-                val spv = getSharedPreferences("dms", 0)
-                val edev = spv.edit()
-                edev.putString("default", "")
-                edev.apply()
-                Toast.makeText(
-                    this@Shortcut1,
-                    "$tt existiert leider nicht mehr, bitte wähle ein anderes aus!",
-                    Toast.LENGTH_SHORT
-                ).show()
-            } else drueckmich1()
-        } else Toast.makeText(
-            this@Shortcut1,
-            "Mach erstmal ein Drück mich oder wähle eins aus!",
-            Toast.LENGTH_SHORT
-        ).show()
+        val launchIntent = Intent(this, MainActivity::class.java).apply {
+            putExtra(MainActivity.EXTRA_SHORTCUT_ACTION, MainActivity.SHORTCUT_PLAY_DEFAULT)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        }
+        startActivity(launchIntent)
+        finish()
     }
 }

@@ -1,0 +1,223 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Outfit", "Inter", sans-serif;
+    }
+
+    #s4-bg {
+      position: absolute;
+      inset: 0;
+      background-color: #faf9f6;
+      background-image:
+        linear-gradient(to right, #d6e2f0 1.5px, transparent 1.5px),
+        linear-gradient(to bottom, #d6e2f0 1.5px, transparent 1.5px);
+      background-size: 48px 48px;
+    }
+
+    #s4-margin {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 132px;
+      width: 3px;
+      background: rgba(234, 121, 162, 0.72);
+    }
+
+    /* Soft pastel wash framing the big Landscape payoff phone */
+    #s4-wash {
+      position: absolute;
+      left: 170px;
+      top: 256px;
+      width: 1580px;
+      height: 760px;
+      border-radius: 72px;
+      background: linear-gradient(135deg, rgba(223, 228, 249, 0.72) 0%, rgba(251, 215, 243, 0.72) 100%);
+      opacity: 0;
+    }
+
+    .s4-top {
+      position: absolute;
+      left: 220px;
+      width: 1480px;
+      top: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .s4-heading-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .s4-kicker {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      padding: 8px 20px;
+      border-radius: 14px;
+      background: #fbd7f3;
+      color: #831843;
+      font-family: "Inter", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .s4-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 76px;
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: #1a202c;
+    }
+
+    .s4-title .accent {
+      color: #db2777;
+    }
+
+    .s4-stamps {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .s4-stamp {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(26, 32, 44, 0.07);
+    }
+
+    /* Seamless 0px handoff from S3, then bold 1.07x punch-in! */
+    #s4-phone-rig {
+      position: absolute;
+      left: 263px;
+      top: 312px;
+      width: 1393px;
+      height: 658px;
+      border-radius: 48px;
+      background: #1b2333;
+      padding: 14px;
+      box-shadow:
+        0 38px 86px rgba(26, 32, 44, 0.24),
+        0 10px 24px rgba(26, 32, 44, 0.12);
+    }
+
+    .s4-phone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 36px;
+      overflow: hidden;
+      background: #faf9f6;
+    }
+
+    #s4-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s04-payoff" data-width="1920" data-height="1080">
+    <div id="s4-bg" class="clip" data-start="0" data-duration="4.91" data-layout-ignore>
+      <div id="s4-margin"></div>
+      <div id="s4-wash"></div>
+    </div>
+
+    <div id="s4-top-clip" class="clip" data-start="0" data-duration="4.91">
+      <div id="s4-top" class="s4-top">
+        <div class="s4-heading-group">
+          <div id="s4-kicker" class="s4-kicker">Dein Ergebnis</div>
+          <h1 id="s4-title" class="s4-title">Überraschung <span class="accent">garantiert!</span></h1>
+        </div>
+        <div class="s4-stamps">
+          <div class="s4-stamp" id="s4-st-1">
+            <svg width="34" height="34" viewBox="0 0 100 100" fill="none">
+              <circle cx="50" cy="50" r="36" stroke="#4A5D93" stroke-width="10" />
+            </svg>
+          </div>
+          <div class="s4-stamp" id="s4-st-2">
+            <svg width="34" height="34" viewBox="0 0 100 100" fill="none">
+              <rect x="12" y="25" width="76" height="50" rx="10" stroke="#DB2777" stroke-width="10" />
+            </svg>
+          </div>
+          <div class="s4-stamp" id="s4-st-3">
+            <svg width="34" height="34" viewBox="0 0 100 100" fill="none">
+              <rect x="18" y="18" width="64" height="64" rx="10" stroke="#0D9488" stroke-width="10" />
+            </svg>
+          </div>
+          <div class="s4-stamp" id="s4-st-4">
+            <svg width="34" height="34" viewBox="0 0 100 100" fill="none">
+              <circle cx="50" cy="50" r="36" stroke="#D97706" stroke-width="10" />
+              <circle cx="37" cy="42" r="5" fill="#D97706" />
+              <circle cx="63" cy="42" r="5" fill="#D97706" />
+              <path d="M 32 56 A 21 21 0 0 0 68 56" stroke="#D97706" stroke-width="10" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s4-phone-rig">
+      <div class="s4-phone-screen">
+        <video
+          id="s4-video"
+          class="clip"
+          data-start="0"
+          data-duration="4.91"
+          data-media-start="11.65"
+          muted
+          playsinline
+          src="assets/clip_gameplay.mp4"
+        ></video>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Big payoff punch-in on the Landscape phone as ResultRevealDialog pops open!
+    tl.fromTo(
+      "#s4-phone-rig",
+      { scale: 1, y: 0 },
+      { scale: 1.07, y: -6, duration: 0.5, ease: "power2.inOut" },
+      0.04
+    );
+    tl.fromTo("#s4-wash", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.48, ease: "power3.out" }, 0.06);
+
+    // Bold top headline + 4 symbol stamps land and hold dead still!
+    tl.fromTo("#s4-kicker", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.4)" }, 0.12);
+    tl.fromTo("#s4-title", { opacity: 0, scale: 1.06, filter: "blur(6px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "power4.out" }, 0.20);
+
+    ["#s4-st-1", "#s4-st-2", "#s4-st-3", "#s4-st-4"].forEach((id, i) => {
+      tl.fromTo(
+        id,
+        { opacity: 0, scale: 0.6 },
+        { opacity: 1, scale: 1, duration: 0.26, ease: "back.out(1.4)" },
+        0.38 + i * 0.07
+      );
+    });
+
+    // Vertical lift handoff into S5 (where phone sits HIGHER and text flips to the BOTTOM!)
+    tl.to("#s4-top", { y: -80, opacity: 0, filter: "blur(8px)", duration: 0.26, ease: "power3.in" }, 4.58);
+    tl.to("#s4-wash", { opacity: 0, duration: 0.24, ease: "power2.in" }, 4.58);
+    tl.to("#s4-phone-rig", { y: -175, scale: 0.98, opacity: 0.3, duration: 0.3, ease: "power3.in" }, 4.58);
+
+    window.__timelines["s04-payoff"] = tl;
+  </script>
+</template>

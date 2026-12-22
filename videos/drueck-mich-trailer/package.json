@@ -1,0 +1,11 @@
+{
+  "name": "drueck-mich-trailer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.63 preview",
+    "check": "npx --yes hyperframes@0.10.63 check",
+    "render": "npx --yes hyperframes@0.10.63 render",
+    "share": "npx --yes hyperframes@0.10.63 share"
+  }
+}
