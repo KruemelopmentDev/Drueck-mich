@@ -17,6 +17,9 @@ import de.kruemelopment.org.drckmichspiel.R
 import de.kruemelopment.org.drckmichspiel.model.DrueckMich
 import java.io.File
 import java.io.FileOutputStream
+import androidx.core.graphics.toColorInt
+import androidx.core.graphics.createBitmap
+import androidx.core.graphics.withSave
 
 object ShareHelper {
     private const val AUTHORITY = "de.kruemelopment.org.drckmichspiel.provider"
@@ -97,16 +100,16 @@ object ShareHelper {
     ): Bitmap {
         val width = 1080
         val height = 760
-        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        val bitmap = createBitmap(width, height)
         val canvas = Canvas(bitmap)
 
-        val bgColor = if (isDarkTheme) Color.parseColor("#12161F") else Color.parseColor("#FAF9F5")
-        val gridColor = if (isDarkTheme) Color.parseColor("#232B3A") else Color.parseColor("#D6E2F0")
-        val marginLineColor = if (isDarkTheme) Color.parseColor("#4D2A36") else Color.parseColor("#F2B8C6")
-        val cardColor = if (isDarkTheme) Color.parseColor("#1B2230") else Color.WHITE
-        val accentColor = if (isDarkTheme) Color.parseColor("#6EA8FE") else Color.parseColor("#2B6CB0")
-        val textPrimary = if (isDarkTheme) Color.parseColor("#F1F5F9") else Color.parseColor("#1A202C")
-        val textSecondary = if (isDarkTheme) Color.parseColor("#94A3B8") else Color.parseColor("#4A5568")
+        val bgColor = if (isDarkTheme) "#12161F".toColorInt() else "#FAF9F5".toColorInt()
+        val gridColor = if (isDarkTheme) "#232B3A".toColorInt() else "#D6E2F0".toColorInt()
+        val marginLineColor = if (isDarkTheme) "#4D2A36".toColorInt() else "#F2B8C6".toColorInt()
+        val cardColor = if (isDarkTheme) "#1B2230".toColorInt() else Color.WHITE
+        val accentColor = if (isDarkTheme) "#6EA8FE".toColorInt() else "#2B6CB0".toColorInt()
+        val textPrimary = if (isDarkTheme) "#F1F5F9".toColorInt() else "#1A202C".toColorInt()
+        val textSecondary = if (isDarkTheme) "#94A3B8".toColorInt() else "#4A5568".toColorInt()
 
         // Paper background
         canvas.drawColor(bgColor)
@@ -179,11 +182,11 @@ object ShareHelper {
             .setLineSpacing(14f, 1f)
             .build()
 
-        canvas.save()
-        val textTop = (height - staticLayout.height) / 2f + 16f
-        canvas.translate(cardRect.left + 60f, textTop)
-        staticLayout.draw(canvas)
-        canvas.restore()
+        canvas.withSave {
+            val textTop = (height - staticLayout.height) / 2f + 16f
+            translate(cardRect.left + 60f, textTop)
+            staticLayout.draw(this)
+        }
 
         // Footer
         val footerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {

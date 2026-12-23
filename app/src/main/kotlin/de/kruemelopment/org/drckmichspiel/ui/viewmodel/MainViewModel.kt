@@ -91,14 +91,6 @@ class MainViewModel(
         preferences.setThemeMode(mode)
     }
 
-    fun acceptAgb() {
-        preferences.setAgbAccepted(true)
-    }
-
-    fun markRated() {
-        preferences.setHasRated(true)
-    }
-
     fun importFromUri(uri: Uri, onResult: (ImportResult) -> Unit = {}) {
         viewModelScope.launch {
             val result = repository.importFromUri(uri)
@@ -107,10 +99,6 @@ class MainViewModel(
     }
 
     fun findByIdOrTitle(key: String): DrueckMich? = repository.findByIdOrTitle(key)
-
-    fun postMessage(message: UiMessage) {
-        _messages.tryEmit(message)
-    }
 
     class Factory(
         private val repository: DrueckMichRepository,

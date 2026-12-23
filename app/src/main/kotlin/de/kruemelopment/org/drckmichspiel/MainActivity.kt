@@ -38,8 +38,7 @@ class MainActivity : ComponentActivity() {
                 mainViewModel = mainViewModel,
                 gameViewModel = gameViewModel,
                 editorViewModel = editorViewModel,
-                launchActions = launchActions,
-                onExitApp = { finishAndRemoveTask() }
+                launchActions = launchActions
             )
         }
 

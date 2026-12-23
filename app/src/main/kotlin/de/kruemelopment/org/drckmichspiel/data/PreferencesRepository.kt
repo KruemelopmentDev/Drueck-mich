@@ -5,6 +5,7 @@ import de.kruemelopment.org.drckmichspiel.model.ThemeMode
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import androidx.core.content.edit
 
 /**
  * Backwards-compatible wrapper around the existing SharedPreferences ("dms" and "Start").
@@ -31,34 +32,34 @@ class PreferencesRepository(context: Context) {
     val themeMode: StateFlow<ThemeMode> = _themeMode.asStateFlow()
 
     fun setDefaultId(id: String) {
-        dmsPrefs.edit().putString(KEY_DEFAULT, id).apply()
+        dmsPrefs.edit { putString(KEY_DEFAULT, id) }
         _defaultIdOrTitle.value = id
     }
 
     fun setSenderName(name: String) {
-        dmsPrefs.edit().putString(KEY_SENDER, name).apply()
+        dmsPrefs.edit { putString(KEY_SENDER, name) }
         _senderName.value = name
     }
 
     fun setHasRated(rated: Boolean) {
-        dmsPrefs.edit().putBoolean(KEY_RATED, rated).apply()
+        dmsPrefs.edit { putBoolean(KEY_RATED, rated) }
         _hasRated.value = rated
     }
 
     fun setAgbAccepted(accepted: Boolean) {
-        startPrefs.edit().putBoolean(KEY_AGBS, accepted).apply()
+        startPrefs.edit { putBoolean(KEY_AGBS, accepted) }
         _agbAccepted.value = accepted
     }
 
     fun setThemeMode(mode: ThemeMode) {
-        dmsPrefs.edit().putString(KEY_THEME_MODE, mode.key).apply()
+        dmsPrefs.edit { putString(KEY_THEME_MODE, mode.key) }
         _themeMode.value = mode
     }
 
     fun isLegacyMigrationDone(): Boolean = dmsPrefs.getBoolean(KEY_MIGRATION_DONE, false)
 
     fun setLegacyMigrationDone() {
-        dmsPrefs.edit().putBoolean(KEY_MIGRATION_DONE, true).apply()
+        dmsPrefs.edit { putBoolean(KEY_MIGRATION_DONE, true) }
     }
 
     companion object {

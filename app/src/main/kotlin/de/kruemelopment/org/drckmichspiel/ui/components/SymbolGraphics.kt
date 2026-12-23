@@ -28,11 +28,10 @@ fun SymbolGraphic(
     Canvas(modifier = modifier.size(size)) {
         val strokeWidth = (this.size.minDimension * 0.1f).coerceAtLeast(3.dp.toPx())
         val stroke = Stroke(width = strokeWidth, cap = StrokeCap.Round)
-        val pad = strokeWidth
 
         when (symbol) {
             SymbolType.CIRCLE -> {
-                val radius = (this.size.minDimension / 2f) - pad
+                val radius = (this.size.minDimension / 2f) - strokeWidth
                 drawCircle(
                     color = tint,
                     radius = radius,
@@ -42,12 +41,12 @@ fun SymbolGraphic(
             }
 
             SymbolType.RECTANGLE -> {
-                val rectW = this.size.width - pad * 2
-                val rectH = (this.size.height - pad * 2) * 0.62f
+                val rectW = this.size.width - strokeWidth * 2
+                val rectH = (this.size.height - strokeWidth * 2) * 0.62f
                 val top = (this.size.height - rectH) / 2f
                 drawRoundRect(
                     color = tint,
-                    topLeft = Offset(pad, top),
+                    topLeft = Offset(strokeWidth, top),
                     size = Size(rectW, rectH),
                     cornerRadius = CornerRadius(6.dp.toPx(), 6.dp.toPx()),
                     style = stroke
@@ -55,7 +54,7 @@ fun SymbolGraphic(
             }
 
             SymbolType.SQUARE -> {
-                val side = this.size.minDimension - pad * 2.4f
+                val side = this.size.minDimension - strokeWidth * 2.4f
                 val left = (this.size.width - side) / 2f
                 val top = (this.size.height - side) / 2f
                 drawRoundRect(
@@ -68,7 +67,7 @@ fun SymbolGraphic(
             }
 
             SymbolType.SMILEY -> {
-                val radius = (this.size.minDimension / 2f) - pad
+                val radius = (this.size.minDimension / 2f) - strokeWidth
                 drawCircle(
                     color = tint,
                     radius = radius,

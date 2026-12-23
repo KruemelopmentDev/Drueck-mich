@@ -50,6 +50,7 @@ import de.kruemelopment.org.drckmichspiel.ui.viewmodel.MainViewModel
 import de.kruemelopment.org.drckmichspiel.ui.viewmodel.UiMessage
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.launch
+import androidx.core.net.toUri
 
 sealed interface LaunchAction {
     data object PlayDefault : LaunchAction
@@ -71,8 +72,7 @@ fun DrueckMichAppRoot(
     mainViewModel: MainViewModel,
     gameViewModel: GameViewModel,
     editorViewModel: EditorViewModel,
-    launchActions: SharedFlow<LaunchAction>,
-    onExitApp: () -> Unit
+    launchActions: SharedFlow<LaunchAction>
 ) {
     val mainState by mainViewModel.uiState.collectAsStateWithLifecycle()
     val gameState by gameViewModel.uiState.collectAsStateWithLifecycle()
@@ -369,7 +369,8 @@ fun DrueckMichAppRoot(
                 onOpenTerms = { openUrlSafe(context, "https://www.kruemelopment-dev.de/nutzungsbedingungen") },
                 onOpenPrivacy = { openUrlSafe(context, "https://www.kruemelopment-dev.de/datenschutzerklärung") },
                 onContact = {
-                    val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:kontakt@kruemelopment-dev.de"))
+                    val intent = Intent(Intent.ACTION_SENDTO,
+                        "mailto:kontakt@kruemelopment-dev.de".toUri())
                     runCatching { context.startActivity(intent) }
                         .onFailure { showSnackbar(context.getString(R.string.something_gone_wrong)) }
                 },
@@ -381,6 +382,6 @@ fun DrueckMichAppRoot(
 
 private fun openUrlSafe(context: android.content.Context, url: String) {
     runCatching {
-        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
     }
 }

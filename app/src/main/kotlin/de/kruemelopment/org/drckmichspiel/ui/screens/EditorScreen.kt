@@ -5,7 +5,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -36,7 +35,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -45,6 +43,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -78,16 +77,17 @@ fun EditorScreen(
         stringResource(R.string.editor_step_symbol, stringResource(symbol.labelRes()))
     }
 
+    val windowSize = LocalWindowInfo.current.containerSize
+    val isLandscape = windowSize.width > windowSize.height
+
     NotebookBackground {
-        BoxWithConstraints(
+        Box(
             modifier = Modifier
                 .fillMaxSize()
                 .safeDrawingPadding()
                 .imePadding()
                 .padding(horizontal = 16.dp, vertical = 10.dp)
         ) {
-            val isLandscape = maxWidth > maxHeight
-
             if (isLandscape) {
                 // Landscape: Vertical progress rail on the left + zero-scroll compact form on the right
                 Row(
@@ -515,8 +515,8 @@ private fun CompactNameColumnCard(
     values: List<String>,
     showValidationError: Boolean,
     onValueChange: (Int, String) -> Unit,
-    isLastGroup: Boolean = false,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isLastGroup: Boolean = false
 ) {
     ElevatedCard(
         shape = RoundedCornerShape(18.dp),
@@ -562,8 +562,8 @@ private fun CompactTextField(
     containerColor: Color,
     capitalization: KeyboardCapitalization,
     imeAction: ImeAction,
-    suffix: String? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    suffix: String? = null
 ) {
     val borderColor = when {
         isError -> MaterialTheme.colorScheme.error

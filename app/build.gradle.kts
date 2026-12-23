@@ -16,22 +16,18 @@ val localProps = Properties().apply {
 
 android {
     namespace = "de.kruemelopment.org.drckmichspiel"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "de.kruemelopment.org.drckmichspiel"
         minSdk = 26
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 49
         versionName = "7.0.0"
 
         vectorDrawables {
             useSupportLibrary = true
         }
-    }
-
-    androidResources {
-        localeFilters += listOf("de")
     }
 
     signingConfigs {

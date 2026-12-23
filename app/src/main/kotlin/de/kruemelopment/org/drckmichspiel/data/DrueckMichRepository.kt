@@ -96,8 +96,6 @@ class DrueckMichRepository(
         preferences.setLegacyMigrationDone()
     }
 
-    fun getById(id: String): DrueckMich? = _items.value.firstOrNull { it.id == id }
-
     /**
      * Resolves an item by ID or legacy title (e.g. from older widgets or SharedPreferences).
      */
